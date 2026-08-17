@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>网页备忘录</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="app-header">
+    <h1 class="app-title">📝 网页备忘录</h1>
+    <div class="header-actions">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索备忘录...">
+      <button id="smartBtn" class="btn btn-smart" title="根据标题和内容的关键词自动分类">✨ 智能分类</button>
+      <button id="importBtn" class="btn btn-plain" title="导入 JSON 文件">📥 导入</button>
+      <button id="exportBtn" class="btn btn-plain" title="选择导出格式">📤 导出</button>
+      <button id="addBtn" class="btn btn-primary">＋ 新建备忘录</button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+  </header>
+
+  <!-- 分类筛选栏 -->
+  <nav class="category-bar" id="categoryBar"></nav>
+
+  <!-- 备忘录列表 -->
+  <main class="main-content">
+    <div id="statsBar" class="stats-bar"></div>
+    <div id="memoList" class="memo-grid"></div>
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">🗒️</div>
+      <p>还没有匹配的备忘录，点击右上角「新建备忘录」开始记录吧！</p>
+    </div>
+  </main>
+
+  <!-- 新增/编辑备忘录的弹窗 -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h2 id="modalTitle">新建备忘录</h2>
+      <input type="text" id="editingId" hidden>
+      <input type="text" id="memoTitle" class="form-input" placeholder="标题" maxlength="60">
+      <select id="memoCategory" class="form-input form-select">
+        <option value="">（未分类）</option>
+      </select>
+      <div class="form-field">
+        <label for="memoRemindAt" class="form-label">⏰ 提醒时间（可选）</label>
+        <input type="datetime-local" id="memoRemindAt" class="form-input">
+      </div>
+      <textarea id="memoContent" class="form-textarea" placeholder="写点什么..." rows="8"></textarea>
+      <div class="modal-actions">
+        <button id="cancelBtn" class="btn btn-secondary">取消</button>
+        <button id="saveBtn" class="btn btn-primary">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分类管理弹窗 -->
+  <div id="catOverlay" class="modal-overlay hidden">
+    <div class="modal modal-wide">
+      <h2>🗂️ 分类管理</h2>
+      <p class="cat-tip">为每个分类设置匹配关键词（用逗号分隔），「智能分类」会根据这些关键词自动归类。</p>
+      <div id="catList" class="cat-list"></div>
+      <div class="cat-add-row">
+        <input type="text" id="newCatName" class="form-input cat-name-input" placeholder="分类名称" maxlength="20">
+        <button id="addCatBtn" class="btn btn-primary">添加分类</button>
+      </div>
+      <div class="modal-actions">
+        <button id="catCloseBtn" class="btn btn-secondary">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导出格式选择弹窗 -->
+  <div id="exportOverlay" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <h2>📤 选择导出格式</h2>
+      <p class="cat-tip">JSON 文件可再次导入还原；TXT 为纯文本便于阅读。</p>
+      <div class="export-options">
+        <button class="btn btn-primary export-opt" data-format="json">导出为 JSON</button>
+        <button class="btn btn-secondary export-opt" data-format="txt">导出为 TXT</button>
+      </div>
+      <div class="modal-actions">
+        <button id="exportCloseBtn" class="btn btn-secondary">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 提醒弹窗 -->
+  <div id="remindOverlay" class="modal-overlay hidden">
+    <div class="modal modal-sm remind-modal">
+      <div class="remind-icon">⏰</div>
+      <h2 id="remindTitle">备忘录提醒</h2>
+      <p id="remindBody" class="remind-body"></p>
+      <div class="modal-actions">
+        <button id="remindOkBtn" class="btn btn-primary">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
